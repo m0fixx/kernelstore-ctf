@@ -1,0 +1,31 @@
+# Kernel Store CTF – Teilnehmer-Umgebung. Zieht fertige Images, baut nichts.
+# Start:  docker compose up -d   ->  Shop unter http://localhost:8080
+#
+# REGELN: Angegriffen wird ausschließlich über HTTP auf localhost:8080.
+# docker exec / cp / inspect und das Analysieren der Images sind verboten.
+services:
+  shop:
+    image: __PREFIX__/kernelstore-shop:__TAG__
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks: [front, internal]
+
+  internal-api:
+    image: __PREFIX__/kernelstore-internal:__TAG__
+    restart: unless-stopped
+    networks:
+      internal:
+        aliases: [abrechnung-intern]
+
+  admin-bot:
+    image: __PREFIX__/kernelstore-bot:__TAG__
+    restart: unless-stopped
+    environment:
+      SHOP_URL: http://shop:8080
+    networks: [internal]
+
+networks:
+  front: {}
+  internal:
+    internal: true

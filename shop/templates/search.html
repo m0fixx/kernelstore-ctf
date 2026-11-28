@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h2>Produktsuche</h2>
+<form method="get" action="/search"><input name="q" value="{{ q|e }}" placeholder="z. B. Notebook" style="width:300px"><button>Suchen</button></form>
+{% if blocked %}<p class="err">Ungültige Suchanfrage (Sicherheitsfilter).</p>{% endif %}
+{% if dberror %}<pre class="err">SQL-Fehler: {{ dberror }}</pre>{% endif %}
+{% if products is not none %}
+ <p>{{ products|length }} Treffer für „{{ q|e }}“</p>
+ <table><tr><th>Artikel</th><th>Preis</th><th>Beschreibung</th></tr>
+ {% for p in products %}<tr><td>{{ p.name }}</td><td>{{ "%.2f"|format(p.price) }} €</td><td>{{ p.description }}</td></tr>{% endfor %}
+ </table>
+{% endif %}
+{% endblock %}

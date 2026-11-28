@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>KS Backoffice</title>
+<style>body{font-family:system-ui;background:#1f2937;color:#eee;display:flex;justify-content:center;padding-top:10vh}
+.box{background:#111827;padding:30px;border-radius:10px;width:300px}input{width:100%;padding:8px;margin:6px 0 14px;box-sizing:border-box}
+.err{color:#f87171}</style></head>
+<body><div class="box"><h2>KS Backoffice</h2>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<form method="post" action="/login"><label>Benutzer<input name="username"></label><label>Passwort<input name="password" type="password"></label><button>Anmelden</button></form>
+</div></body></html>

@@ -1,0 +1,63 @@
+# Kernel Store CTF – Scoreboard (CTFd). Richtet sich beim ersten Start selbst ein.
+# Start:  cp .env.example .env  (Werte setzen)  &&  docker compose up -d
+# Danach: http://localhost:8000  (Admin-Login aus der .env)
+services:
+  ctfd:
+    image: ctfd/ctfd:3.7.7
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${CTFD_SECRET_KEY}
+      DATABASE_URL: mysql+pymysql://ctfd:${DB_PASSWORD}@db/ctfd
+      REDIS_URL: redis://cache:6379
+      UPLOAD_FOLDER: /var/uploads
+      LOG_FOLDER: /var/log/CTFd
+      ACCESS_LOG: "-"
+      ERROR_LOG: "-"
+      REVERSE_PROXY: "true"
+      WORKERS: 2
+    volumes:
+      - ./data/uploads:/var/uploads
+      - ./data/logs:/var/log/CTFd
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on: [db, cache]
+    networks:
+      front:
+        gw_priority: 1
+      back: {}
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ctfd
+      MARIADB_USER: ctfd
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800]
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    networks: [back]
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - ./data/redis:/data
+    networks: [back]
+
+  seeder:
+    image: __PREFIX__/kernelstore-seeder:__TAG__
+    restart: on-failure
+    environment:
+      CTFD_URL: http://ctfd:8000
+      ADMIN_USER: ${CTFD_ADMIN_USER}
+      ADMIN_PASSWORD: ${CTFD_ADMIN_PASSWORD}
+      ADMIN_EMAIL: ${CTFD_ADMIN_EMAIL}
+    depends_on: [ctfd]
+    networks: [front]
+
+networks:
+  front: {}
+  back:
+    internal: true

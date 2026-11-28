@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>KS Backoffice – Dashboard</title>
+<style>body{font-family:system-ui;background:#f3f4f6;margin:0}header{background:#111827;color:#fff;padding:14px 24px;display:flex;justify-content:space-between}
+header a{color:#fff}main{padding:24px;max-width:900px}.tiles{display:flex;gap:16px}.tile{background:#fff;padding:18px;border-radius:8px;flex:1}
+.big{font-size:1.8em;font-weight:700}.card{background:#fff;padding:18px;border-radius:8px;margin-top:20px}
+.ref{font-family:monospace;background:#fff;padding:10px;border-radius:6px;margin-top:20px}
+li.dis{color:#999}input[name=url]{width:360px;padding:6px}pre{background:#0f172a;color:#d1fae5;padding:12px;border-radius:6px;overflow:auto}
+.err{color:#b91c1c}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:4px 8px;border-bottom:1px solid #eee}</style></head>
+<body><header><b>KS Backoffice</b><span>Angemeldet als {{ session.admin }} · <a href="/logout">Logout</a></span></header>
+<main>
+<div class="tiles">
+ <div class="tile">Bestellungen<div class="big">{{ stats.n }}</div></div>
+ <div class="tile">Umsatz<div class="big">{{ "%.2f"|format(stats.umsatz) }} €</div></div>
+ <div class="tile">Versendet<div class="big">0</div></div>
+</div>
+
+<div class="card">
+ <h3>Produktbild per URL importieren (Beta)</h3>
+ <p style="color:#666;font-size:.9em">Lädt ein Bild von einer URL und legt es im Cache ab. Die Antwort wird zur Kontrolle angezeigt.</p>
+ <form method="post" action="/import">
+  <input name="url" placeholder="https://…/bild.jpg" value="{{ import_url|e if import_url }}">
+  <button>Importieren</button>
+ </form>
+ {% if import_err %}<p class="err">{{ import_err }}</p>{% endif %}
+ {% if import_body is defined and import_body %}<pre>{{ import_body|e }}</pre>{% endif %}
+</div>
+
+<div class="card">
+ <h3>Interne Dienste</h3>
+ <table><tr><th>Dienst</th><th>Host</th><th>Status</th></tr>
+  <tr><td>Abrechnung / Auszahlungen</td><td>abrechnung-intern:9000</td><td>● online</td></tr>
+  <tr><td>Bild-Cache</td><td>localhost:8080</td><td>● online</td></tr>
+ </table>
+</div>
+
+<h3>Weitere Werkzeuge</h3>
+<ul>
+ <li class="dis">Kundenbewertungen moderieren – in Arbeit</li>
+ <li><a href="/export">Datenbank-Export</a> (verschlüsselt, XOR mit Lager-Schlüssel) – nur intern</li>
+</ul>
+<div class="ref">Betreiber-Referenz: {{ flag }}</div>
+</main></body></html>

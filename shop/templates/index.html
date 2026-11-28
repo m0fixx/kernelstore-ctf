@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<form method="get" action="/search" style="margin-bottom:16px"><input name="q" placeholder="Produkt suchen…" style="width:300px"><button>Suchen</button></form>
+<div class="banner">🔥 BLACK WEEK: bis zu -80 % auf alles – nur solange der Vorrat reicht!</div>
+<div class="grid">
+{% for p in products %}
+ <div class="card"><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price">{{ "%.2f"|format(p.price) }} €</div></div>
+{% endfor %}
+</div>
+{% endblock %}

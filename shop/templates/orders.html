@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h2>Meine Bestellungen</h2>
+<table><tr><th>Nr.</th><th>Artikel</th><th>Status</th><th></th></tr>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.product }}</td><td>{{ o.status }}</td><td><a href="/order?id={{ o.id }}">Details</a></td></tr>{% endfor %}
+</table>
+<p style="margin-top:14px;color:#666;font-size:.9em">Entwickler: Bestellungen auch als JSON über <a href="/api/token">/api/token</a> (Beta).</p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+<h2>Bestellung #{{ o.id }}</h2>
+<p><b>Kunde:</b> {{ o.customer }} ({{ o.email }})</p>
+<p><b>Artikel:</b> {{ o.product }} – {{ "%.2f"|format(o.price) }} €</p>
+<p><b>Status:</b> {{ o.status }}</p>
+<p><b>Datum:</b> {{ o.created_at }}</p>
+{% if o.note %}<p><b>Interne Notiz:</b> {{ o.note }}</p>{% endif %}
+</div>{% endblock %}

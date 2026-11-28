@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<h2>Kundenstimmen</h2>
+<p style="color:#666">Unsere Kunden lieben Kernel Store. Teile deine Erfahrung!</p>
+{% if user %}
+ <form method="post"><textarea name="body" rows="3" style="width:420px" placeholder="Deine Bewertung…"></textarea><br><button>Absenden</button></form>
+{% else %}
+ <p><a href="/login?next=/reviews">Einloggen</a>, um eine Bewertung zu schreiben.</p>
+{% endif %}
+<hr>
+{% for r in reviews %}
+ <div class="card"><b>{{ r.author }}</b> <span style="color:#999;font-size:.8em">{{ r.created_at }}</span>
+ <div>{{ r.body|safe }}</div></div>
+{% else %}
+ <p>Noch keine Bewertungen.</p>
+{% endfor %}
+{% endblock %}

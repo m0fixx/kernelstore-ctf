@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kernel Store – Technik zu Kernel-Preisen</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#222}
+ header{background:#111827;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
+ header a{color:#fff;text-decoration:none;margin-left:16px}
+ .logo{font-weight:800;font-size:1.3em}.logo span{color:#22d3ee}
+ main{max-width:960px;margin:28px auto;padding:0 16px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+ .card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 3px #0002}
+ .price{color:#dc2626;font-size:1.4em;font-weight:700}
+ .banner{background:#fde047;padding:10px 16px;border-radius:8px;margin-bottom:20px;font-weight:600}
+ table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+ input{display:block;margin:6px 0 12px;padding:8px;width:280px}button{padding:8px 16px}
+ .err{color:#b91c1c}footer{text-align:center;color:#888;font-size:.85em;margin:40px 0}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="/">Kernel<span>Store</span></a>
+ <nav>
+  <a href="/reviews">Kundenstimmen</a>
+  {% if user %}<a href="/orders">Meine Bestellungen</a><a href="/logout">Logout ({{ user.name }})</a>
+  {% else %}<a href="/login">Login</a><a href="/register">Registrieren</a>{% endif %}
+ </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>&copy; Kernel Store &middot; <a href="/impressum">Impressum</a> &middot; Fiktiver Shop für ein CTF</footer>
+</body>
+</html>

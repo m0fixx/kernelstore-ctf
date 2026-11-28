@@ -1,0 +1,27 @@
+{
+  "ctf_name": "Kernel Store CTF",
+  "ctf_description": "Ermittle gegen den Betrugs-Shop Kernel Store und sichere die Beweise.",
+  "challenges": [
+    {"key": "c01_recon_robots", "name": "Verstecktes Impressum", "category": "1 · Recon", "value": 100,
+     "description": "Das Impressum von Kernel Store ist offensichtlich ein Fake. Aber vielleicht haben die Betreiber eine ältere Version nicht aufgeräumt? Shop: http://localhost:8080"},
+    {"key": "c02_idor_orders", "name": "Fremde Bestellungen", "category": "2 · Initial Access", "value": 150,
+     "description": "Mehrere Geschädigte berichten, dass ihre Bestellungen nie ankamen. Leg dir ein Kundenkonto an und sieh dir an, wie der Shop Bestellungen anzeigt."},
+    {"key": "c03_git_leak", "name": "Vergessene Versionsgeschichte", "category": "1 · Recon", "value": 200,
+     "description": "Die Betreiber deployen schlampig. Was hat der Entwickler beim Hochladen alles mitgeschickt?"},
+    {"key": "c04_vhost_admin", "name": "Die Hintertür", "category": "3 · Admin-Bereich", "value": 250,
+     "description": "Irgendwo gibt es ein Backoffice, aber nicht unter /admin. Die Domain hat keine DNS-Einträge, der Shop läuft lokal: Teste Hostnamen über den Host-Header gegen localhost:8080, oder /etc/hosts."},
+    {"key": "c05_sqli_search", "name": "Durchsuchbar", "category": "2 · Initial Access", "value": 250,
+     "description": "Die Produktsuche filtert zwar 'böse' Wörter, aber gründlich ist das nicht. Finde heraus, welche internen Tabellen der Shop noch hat."},
+    {"key": "c06_jwt_staff", "name": "Wer darf hier rein?", "category": "2 · Initial Access", "value": 300,
+     "description": "Der Shop bietet Entwicklern eine kleine JSON-API. Sieh dir an, wie sie dich authentifiziert, und ob du dir mehr Rechte verschaffen kannst als vorgesehen."},
+    {"key": "c07_ssrf_internal", "name": "Hereinspaziert", "category": "3 · Admin-Bereich", "value": 350,
+     "description": "Das Backoffice kann Produktbilder von einer URL importieren. Praktisch, wenn der Server für dich Anfragen stellt. Was kann er erreichen, das du selbst nicht erreichst?"},
+    {"key": "c08_xss_cookie", "name": "Der Admin liest mit", "category": "3 · Admin-Bereich", "value": 400,
+     "description": "Auf 'Kundenstimmen' kannst du Bewertungen hinterlassen. Ein Moderator sieht neue Einträge regelmäßig an. Dein Angreifer-Server hat kein Internet, aber der Shop nimmt unter /collect?c=… Daten entgegen und zeigt sie dir unter /loot."},
+    {"key": "c09_crypto_export", "name": "Verschlüsselte Buchhaltung", "category": "4 · Beweise sichern", "value": 300,
+     "description": "Der Admin-Export der Zahlungsdaten ist 'verschlüsselt'. Der Betreiber hält XOR wohl für sicher. Beschaff dir den Export und hol die Beweise heraus."},
+    {"key": "c10_pcap_payout", "name": "Follow the money", "category": "4 · Beweise sichern", "value": 300,
+     "description": "Wir haben einen Mitschnitt des Server-Traffics. Irgendwo schiebt der Shop Geld an einen Mittelsmann. Finde heraus, wohin, und sichere den Audit-Beleg. Wireshark hilft.",
+     "file": "pcap/zahlungsverkehr.pcap"}
+  ]
+}

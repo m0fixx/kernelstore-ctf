@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h2>Exfil-Eingang <code>/collect</code></h2>
+<p style="color:#666">Alles, was per XSS an <code>/collect?c=…</code> geschickt wurde, landet hier.
+Das ersetzt deinen eigenen Angreifer-Server (die Umgebung hat kein Internet).</p>
+<table><tr><th>Empfangene Daten</th><th>User-Agent</th></tr>
+{% for l in loot %}<tr><td style="font-family:monospace;word-break:break-all">{{ l.data }}</td><td style="font-size:.8em">{{ l.ua }}</td></tr>{% endfor %}
+</table>
+{% if not loot %}<p>Noch nichts empfangen. Poste eine XSS-Bewertung und warte, bis der Admin-Bot sie liest (~15 s).</p>{% endif %}
+{% endblock %}
