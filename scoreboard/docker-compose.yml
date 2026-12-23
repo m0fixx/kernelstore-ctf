@@ -16,8 +16,8 @@ services:
       REVERSE_PROXY: "true"
       WORKERS: 2
     volumes:
-      - ./data/uploads:/var/uploads
-      - ./data/logs:/var/log/CTFd
+      - ctfd-uploads:/var/uploads
+      - ctfd-logs:/var/log/CTFd
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -51,4 +51,8 @@ services:
 networks:
   front: {}
   back:
-    internal: true   # DB und Redis sind von außen nicht erreichbar
+    internal: true
+
+volumes:
+  ctfd-uploads:
+  ctfd-logs:
