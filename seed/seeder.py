@@ -111,10 +111,13 @@ def create_challenges():
         if ch.get("file"):
             fpath = BASE / Path(ch["file"]).name
             token = nonce("/challenges")
-            s.post(CTFD + "/api/v1/files",
-                   headers={"CSRF-Token": token},
-                   data={"challenge": cid, "type": "challenge"},
-                   files={"file": (fpath.name, fpath.read_bytes())}).raise_for_status()
+            r = s.post(CTFD + "/api/v1/files",
+                       headers={"CSRF-Token": token},
+                       # CTFd verlangt den Nonce bei Multipart-Uploads auch im Formular
+                       data={"nonce": token, "challenge": cid, "type": "challenge"},
+                       files={"file": (fpath.name, fpath.read_bytes())})
+            if not r.ok:
+                print(f"  WARN Datei-Upload fehlgeschlagen ({r.status_code}): {r.text[:200]}", flush=True)
         print(f"  angelegt: {ch['name']}", flush=True)
 
 
